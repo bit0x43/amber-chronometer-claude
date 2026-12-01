@@ -1,0 +1,23 @@
+# {{@name}} terminal colours for Ghostty
+background = {{bg}}
+foreground = {{text}}
+cursor-color = {{amber}}
+cursor-text = {{bg}}
+selection-background = {{border}}
+selection-foreground = {{bright_white}}
+palette = 0={{popover}}
+palette = 1={{red}}
+palette = 2={{olive}}
+palette = 3={{amber}}
+palette = 4={{blue}}
+palette = 5={{rose}}
+palette = 6={{teal}}
+palette = 7={{white}}
+palette = 8={{comment}}
+palette = 9={{red_bright}}
+palette = 10={{bright_green}}
+palette = 11={{amber_bright}}
+palette = 12={{bright_blue}}
+palette = 13={{bright_magenta}}
+palette = 14={{bright_cyan}}
+palette = 15={{bright_white}}

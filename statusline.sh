@@ -46,21 +46,38 @@ max=$(( cols - 4 ))
 [ "$max" -ge 4 ] || max=4
 
 # Colours: 24-bit where advertised, 256-colour otherwise, none with NO_COLOR.
+# AMBER_VARIANT=soft selects the softer palette.
 R=$'\033[0m' B=$'\033[1m'
-case "${COLORTERM:-}" in
-    truecolor|24bit)
-        AMBER=$'\033[38;2;255;158;44m'  BRIGHT=$'\033[38;2;255;193;90m'
-        CREAM=$'\033[38;2;242;223;182m' MUTED=$'\033[38;2;176;144;104m'
-        RED=$'\033[38;2;229;72;47m'     OLIVE=$'\033[38;2;169;182;101m'
-        TRACK=$'\033[38;2;138;101;56m'
-        BADGE=$'\033[48;2;255;158;44m\033[38;2;20;11;4m' ;;
+# >>> generated colours: edit palette/*.json, then run scripts/generate.py
+case "${AMBER_VARIANT:-}" in
+    soft)
+        case "${COLORTERM:-}" in
+            truecolor|24bit)
+                AMBER=$'\033[38;2;214;154;85m' BRIGHT=$'\033[38;2;226;182;124m'
+                CREAM=$'\033[38;2;226;213;187m' MUTED=$'\033[38;2;162;146;121m'
+                RED=$'\033[38;2;207;125;104m' OLIVE=$'\033[38;2;164;171;122m'
+                TRACK=$'\033[38;2;156;136;112m' BADGE=$'\033[48;2;214;154;85m\033[38;2;28;24;20m' ;;
+            *)
+                AMBER=$'\033[38;5;179m' BRIGHT=$'\033[38;5;180m'
+                CREAM=$'\033[38;5;187m' MUTED=$'\033[38;5;137m'
+                RED=$'\033[38;5;174m' OLIVE=$'\033[38;5;144m'
+                TRACK=$'\033[38;5;101m' BADGE=$'\033[48;5;179m\033[38;5;234m' ;;
+        esac ;;
     *)
-        AMBER=$'\033[38;5;214m' BRIGHT=$'\033[38;5;215m'
-        CREAM=$'\033[38;5;223m' MUTED=$'\033[38;5;137m'
-        RED=$'\033[38;5;166m'   OLIVE=$'\033[38;5;143m'
-        TRACK=$'\033[38;5;95m'
-        BADGE=$'\033[48;5;214m\033[38;5;232m' ;;
+        case "${COLORTERM:-}" in
+            truecolor|24bit)
+                AMBER=$'\033[38;2;255;158;44m' BRIGHT=$'\033[38;2;255;193;90m'
+                CREAM=$'\033[38;2;242;223;182m' MUTED=$'\033[38;2;176;144;104m'
+                RED=$'\033[38;2;229;72;47m' OLIVE=$'\033[38;2;169;182;101m'
+                TRACK=$'\033[38;2;138;101;56m' BADGE=$'\033[48;2;255;158;44m\033[38;2;20;11;4m' ;;
+            *)
+                AMBER=$'\033[38;5;214m' BRIGHT=$'\033[38;5;215m'
+                CREAM=$'\033[38;5;223m' MUTED=$'\033[38;5;137m'
+                RED=$'\033[38;5;166m' OLIVE=$'\033[38;5;143m'
+                TRACK=$'\033[38;5;95m' BADGE=$'\033[48;5;214m\033[38;5;232m' ;;
+        esac ;;
 esac
+# <<< generated colours
 if [ -n "${NO_COLOR:-}" ]; then
     R="" B="" AMBER="" BRIGHT="" CREAM="" MUTED="" RED="" OLIVE="" TRACK="" BADGE=""
 fi

@@ -1,0 +1,23 @@
+# Amber Chronometer Soft terminal colours for Ghostty
+background = #1C1814
+foreground = #E2D5BB
+cursor-color = #D69A55
+cursor-text = #1C1814
+selection-background = #433A30
+selection-foreground = #E7DCC3
+palette = 0=#2A241E
+palette = 1=#CF7D68
+palette = 2=#A4AB7A
+palette = 3=#D69A55
+palette = 4=#869CB1
+palette = 5=#B98A9B
+palette = 6=#7FA79E
+palette = 7=#C6B79A
+palette = 8=#9D8A72
+palette = 9=#CF7D68
+palette = 10=#B8C091
+palette = 11=#E2B67C
+palette = 12=#A2B6C8
+palette = 13=#D0A4B6
+palette = 14=#9BC0BB
+palette = 15=#E7DCC3
